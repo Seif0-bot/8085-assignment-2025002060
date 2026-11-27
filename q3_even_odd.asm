@@ -1,0 +1,26 @@
+; Name: Seif Ahmed Nabil
+; Student ID: 2025002060
+; Section: S3
+; Question: Q3 - Count Even and Odd Numbers
+
+LDA 2500H
+MOV C, A
+LXI H, 2501H
+MVI D, 00H
+MVI E, 00H
+
+COUNT_LOOP: MOV A, M
+ANI 01H
+JZ IS_EVEN
+INR E
+JMP NEXT_ELEM
+IS_EVEN: INR D
+NEXT_ELEM: INX H
+DCR C
+JNZ COUNT_LOOP
+
+MOV A, D
+STA 2600H
+MOV A, E
+STA 2601H
+HLT
